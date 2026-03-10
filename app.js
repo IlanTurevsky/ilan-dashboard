@@ -107,11 +107,11 @@ function renderExplorer() {
 }
 
 function renderTopbar(color) {
-  const crumbs = [{ name: 'ILAN', path: [] }, ...path.map((seg, i) => ({ name: seg, path: path.slice(0, i+1) }))];
-  const items = crumbs.map((c, i) => {
+  const crumbs = ['ILAN', ...path];
+  const items = crumbs.map((name, i) => {
     const isCurrent = i === crumbs.length - 1;
     const icon = i === 0 ? `${folderSVG('#1c1c1e', 'tiny')} ` : '';
-    return `<span class="breadcrumb-item ${isCurrent ? 'current' : ''}" onclick="navigateTo(${JSON.stringify(c.path)})">${icon}${c.name}</span>`;
+    return `<span class="breadcrumb-item ${isCurrent ? 'current' : ''}" onclick="navigateToIndex(${i})">${icon}${name}</span>`;
   }).join('<span class="breadcrumb-sep">/</span>');
   return `<div class="topbar">${items}</div>`;
 }
@@ -149,6 +149,13 @@ function countLabel(children) {
 function navigateTo(newPath) {
   openFile = null;
   path = newPath;
+  render();
+}
+
+function navigateToIndex(i) {
+  openFile = null;
+  // i=0 → ILAN root (path=[]), i=1 → first segment, etc.
+  path = i === 0 ? [] : path.slice(0, i);
   render();
 }
 
